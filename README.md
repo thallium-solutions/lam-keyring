@@ -47,7 +47,7 @@ which existing applications already store.
 
 ## Requirements
 
-- `lamc` 3.0 or newer (`>=3.0, <5`).
+- `lamc` 5.0 or newer (`>=5.0, <6`).
 - A Go toolchain with `crypto/hkdf` and `crypto/pbkdf2` (Go 1.24 or newer).
 - No Go module dependencies.
 
@@ -57,13 +57,13 @@ Add the release to `lamlib.toml`:
 
 ```toml
 [dependencies]
-"@lam/keyring" = { git = "https://github.com/thallium-solutions/lam-keyring.git", ref = "1.0.3" }
+"@lam/keyring" = { git = "https://github.com/thallium-solutions/lam-keyring.git", ref = "1.1.0" }
 ```
 
 or install it directly:
 
 ```bash
-lamc install https://github.com/thallium-solutions/lam-keyring.git@1.0.3
+lamc install https://github.com/thallium-solutions/lam-keyring.git@1.1.0
 lamc install ../lam-keyring          # a local checkout
 ```
 

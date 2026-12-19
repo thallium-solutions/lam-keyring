@@ -14,8 +14,8 @@ from pathlib import Path
 
 LIB_ROOT = Path(__file__).resolve().parents[1]
 COMPILER = "lamc"
-MIN_COMPILER_VERSION = (3, 0, 0)
-MAX_COMPILER_VERSION = (5, 0, 0)  # exclusive, matches lamlib.toml ">=3.0, <5"
+MIN_COMPILER_VERSION = (5, 0, 0)
+MAX_COMPILER_VERSION = (6, 0, 0)  # exclusive, matches lamlib.toml ">=5.0, <6"
 PACKAGE_PATH = Path("@lam") / "keyring"
 VERSION_PATTERN = re.compile(r"(?:lamc\s+)?v?(\d+)\.(\d+)\.(\d+)(?:[-+].*)?")
 

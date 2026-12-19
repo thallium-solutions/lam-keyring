@@ -128,11 +128,7 @@ func main() {
     seals = [sealRow(ring, row) for row in range(64)]
     sealed: list[str] = []
     for task in seals {
-        # WORKAROUND (lamc 4.14.0 bug, /tmp/lam-pkg-compiler-bugs/
-        # await_result_unwrap.lam): `(await task).unwrap()` loses the payload
-        # type; bind the awaited Result first.
-        done: Result[str] = await task
-        sealed.append(done.unwrap())
+        sealed.append((await task).unwrap())
     }
     opens = [openRow(ring, sealed[row], row) for row in range(64)]
     opened: int = 0
@@ -148,8 +144,7 @@ func main() {
     purposeSeals = [sealRow(totp, row) for row in range(64)]
     purposeSealed: list[str] = []
     for task in purposeSeals {
-        done: Result[str] = await task  # WORKAROUND, as above
-        purposeSealed.append(done.unwrap())
+        purposeSealed.append((await task).unwrap())
     }
     print(f"concurrent purpose seals: {len([v for i, v in enumerate(purposeSealed) if totp.open(v, f'accounts.secret:{i}').ok()])} root-ring={kind(ring.open(purposeSealed[0], 'accounts.secret:0'))}")
 
@@ -159,8 +154,7 @@ func main() {
     total: ResealReport = ResealReport()
     outputs: list[str] = []
     for task in reseals {
-        done: Result[ResealReport] = await task  # WORKAROUND, as above
-        report: ResealReport = done.unwrap()
+        report: ResealReport = (await task).unwrap()
         total.add(report)
         outputs.extend(report.values)
     }
