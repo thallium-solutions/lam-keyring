@@ -151,8 +151,9 @@ base64 with padding, RFC 4648 section 4; `||` is concatenation):
 
 The legacy and `v2` forms are byte-compatible with the `SecretBox` of the
 managed-file-transfer application, from which this package was extracted:
-its values open here and values sealed here open there (see
-`tests/test_keyring_mft.lam` and `tests/interop/`). Its configuration maps to:
+its values open here and values sealed here open there
+(`tests/test_keyring_mft.lam` opens values sealed by that `SecretBox`; the
+application now uses this package). Its configuration maps to:
 
 ```lammergeier
 from @lam/keyring import KeyRing
@@ -507,7 +508,6 @@ secret.
 
 ```bash
 python3 tests/run_lamkeyring_tests.py --verbose
-python3 tests/run_lamkeyring_tests.py --verbose --mft ../managed-file-transfer   # interop with SecretBox
 lamc fmt --check .
 ```
 

@@ -1,6 +1,7 @@
 # Test: @lam/keyring — byte compatibility with the managed-file-transfer
 # (MFT) SecretBox. The fixtures were sealed by MFT's own code
-# (lib/mft/security.lam at commit 02d8f3a, see tests/interop/).
+# (lib/mft/security.lam at commit 02d8f3a; the generator, tests/interop/,
+# is in this repository's history up to 1.1.0).
 #
 # expect: keyFrom: eb260a9a1c5185f49ac7134f992190a9317cda324f8d067a8d1a2ee57314b15f
 # expect: single hex key opens legacy: totp-secret

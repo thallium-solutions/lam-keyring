@@ -2,6 +2,16 @@
 
 All notable changes to `@lam/keyring` are documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- Tests: the two-way interop test against managed-file-transfer's own
+  `SecretBox` (`tests/interop/`, `--mft`) is removed: the application now
+  uses this package, and has no `SecretBox` left to test against. Byte
+  compatibility with the values it sealed stays covered by
+  `tests/test_keyring_mft.lam` (fixtures sealed by its code).
+
 ## [1.1.0] - 2026-12-19
 
 ### Changed

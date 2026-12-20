@@ -107,7 +107,7 @@ def _process_failure(label: str, proc: subprocess.CompletedProcess[str]) -> str:
     return "\n".join(details)
 
 
-def _run_case(path: Path, extra_extlibs: list[Path]) -> tuple[bool, str]:
+def _run_case(path: Path) -> tuple[bool, str]:
     expected = _expectations(path.read_text(encoding="utf-8"))
     if not expected:
         return False, "TEST ERROR: no '# expect:' lines found"
@@ -122,7 +122,6 @@ def _run_case(path: Path, extra_extlibs: list[Path]) -> tuple[bool, str]:
             str(path),
             "--extlibs",
             str(extlibs),
-            *[arg for extra in extra_extlibs for arg in ("--extlibs", str(extra))],
             "--no-cache",
             "-o",
             str(binary),
@@ -162,26 +161,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="@lam/keyring package tests")
     parser.add_argument("--verbose", "-v", action="store_true", help="show full failure details")
     parser.add_argument("names", nargs="*", help="only run tests whose file name contains one of these")
-    parser.add_argument(
-        "--mft",
-        metavar="DIR",
-        type=Path,
-        help="also run tests/interop/ against a managed-file-transfer checkout (its extlibs/ and lib/)",
-    )
     args = parser.parse_args()
 
     if not _check_compiler():
         return 1
 
     cases = sorted((LIB_ROOT / "tests").glob("test_*.lam"))
-    extra_extlibs: list[Path] = []
-    if args.mft is not None:
-        mft = args.mft.resolve()
-        if not (mft / "lib" / "mft" / "security.lam").is_file():
-            print(f"Error: {mft} is not a managed-file-transfer checkout.", file=sys.stderr)
-            return 1
-        extra_extlibs = [mft / "extlibs", mft / "lib"]
-        cases += sorted((LIB_ROOT / "tests" / "interop").glob("test_*.lam"))
     if args.names:
         cases = [case for case in cases if any(name in case.name for name in args.names)]
     if not cases:
@@ -191,7 +176,7 @@ def main() -> int:
     failures: list[tuple[Path, str]] = []
     print(f"Running {len(cases)} @lam/keyring test(s)...\n")
     for case in cases:
-        ok, message = _run_case(case, extra_extlibs)
+        ok, message = _run_case(case)
         relative = case.relative_to(LIB_ROOT)
         print(f"  {'PASS' if ok else 'FAIL'}  {relative}")
         if not ok:
